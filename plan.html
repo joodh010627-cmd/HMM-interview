@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HMM 전환면접 — 완벽 대비 플랜</title>
+<style>
+:root{--bg:#eef1f5;--card:#fff;--ink:#1a2233;--muted:#5b6677;--navy:#0a3d62;--blue:#0a4d8c;--green:#0e7c5a;--warn:#b3471a;--gold:#b8860b;--line:#e3e7ee;}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-size:16px;-webkit-text-size-adjust:100%}
+.wrap{max-width:880px;margin:0 auto;padding:18px 14px 90px}
+header.top{background:linear-gradient(135deg,#0a3d62,#0a4d8c);color:#fff;border-radius:16px;padding:22px 20px;margin-bottom:18px;box-shadow:0 4px 18px rgba(10,61,98,.25)}
+header.top .d{display:inline-block;background:#ffd34e;color:#3a2c00;font-weight:800;border-radius:999px;padding:4px 14px;font-size:14px;margin-bottom:10px}
+header.top h1{margin:6px 0 4px;font-size:23px;letter-spacing:-.5px}
+header.top p{margin:2px 0;opacity:.92;font-size:14.5px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.info .b{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.info .b b{display:block;color:var(--blue);font-size:12.5px;letter-spacing:.3px;margin-bottom:3px}
+.info .b span{font-size:15px;font-weight:600}
+h2{font-size:19px;margin:30px 0 12px;padding-left:12px;border-left:6px solid var(--blue);line-height:1.35}
+h3{font-size:16.5px;margin:18px 0 8px;color:var(--navy)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;margin-right:6px}
+.p-time{background:#e7f0fb;color:#0a4d8c}
+.p-core{background:#fde8d7;color:#b3471a}
+.p-phone{background:#e6f6ee;color:#0e7c5a}
+ul{margin:8px 0;padding-left:22px}
+li{margin:5px 0}
+.tl{position:relative;margin-left:6px;padding-left:20px;border-left:3px solid #cdd6e2}
+.tl .step{position:relative;margin-bottom:18px}
+.tl .step::before{content:"";position:absolute;left:-27px;top:4px;width:13px;height:13px;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 0 0 2px #cdd6e2}
+.tl .step.core::before{background:var(--warn);width:16px;height:16px;left:-28px}
+.tl .when{font-weight:800;color:var(--navy);font-size:15.5px}
+.tl .dur{font-size:12.5px;color:var(--muted);font-weight:600}
+.slot{background:#fafbfd;border:1px solid #eef1f6;border-radius:10px;padding:9px 12px;margin:7px 0}
+.slot b.t{color:var(--blue)}
+.box-warn{background:#fff7ed;border:1px solid #f3d6b3;border-left:5px solid var(--warn);border-radius:10px;padding:12px 14px;margin:12px 0}
+.box-tip{background:#eefaf3;border:1px solid #bfe6d2;border-left:5px solid var(--green);border-radius:10px;padding:12px 14px;margin:12px 0}
+.box-key{background:#f4f8ff;border:1px solid #cfe0f7;border-left:5px solid var(--blue);border-radius:10px;padding:12px 14px;margin:12px 0}
+.chk{list-style:none;padding-left:2px}
+.chk li{padding-left:28px;position:relative;margin:7px 0}
+.chk li::before{content:"☐";position:absolute;left:0;top:-1px;font-size:18px;color:var(--blue)}
+.num{counter-reset:n}
+.num > .item{position:relative;padding-left:40px;margin:14px 0}
+.num > .item::before{counter-increment:n;content:counter(n);position:absolute;left:0;top:0;width:28px;height:28px;background:var(--navy);color:#fff;border-radius:50%;text-align:center;line-height:28px;font-weight:800;font-size:14px}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f0f4f9;color:var(--navy)}
+.small{font-size:13px;color:var(--muted)}
+strong.k{color:var(--warn)}
+em.h{font-style:normal;background:#fff3bf;padding:0 3px;border-radius:3px}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:8px}
+.toc a{color:var(--blue);text-decoration:none;font-weight:600;font-size:14.5px;display:block;padding:3px 0}
+@media print{body{background:#fff}.wrap{max-width:100%}header.top{box-shadow:none}.card{box-shadow:none;break-inside:avoid}}
+@media(max-width:560px){.info{grid-template-columns:1fr}header.top h1{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <span class="d">D-2 · 6/25(목) 12:45 면접</span>
+  <h1>HMM 신입 정규직 전환면접 — 완벽 대비 플랜</h1>
+  <p>컨테이너서아주영업관리팀 인턴 주동현</p>
+  <p>PT 발표 5분 + 임원 면접 10분 (총 15분)</p>
+</header>
+
+<div class="info">
+  <div class="b"><b>일시</b><span>2026. 6. 25 (목) 12:45</span></div>
+  <div class="b"><b>구성</b><span>PT 5분 → 임원면접 10분</span></div>
+  <div class="b"><b>면접관</b><span>컨테이너 임원 1 + 인사 임원 3</span></div>
+  <div class="b"><b>PT 주제</b><span>국제정세 변화가 향후 10년 해운업에 미칠 영향과 HMM의 대응</span></div>
+</div>
+
+<div class="box-key"><strong>★ Ver.2 변경점:</strong> 내일·모레 <em class="h">업무 시간 전체를 면접 준비에 쓰도록 배려받음</em>. 이제 6/24 주간(09–18, 약 9시간)과 6/25 오전(09–12, 약 3시간)이 <strong>핵심 준비 블록</strong>이 됩니다. 사무실이라는 환경을 살려 <strong>실전 모의면접·실제 슬라이드 리허설</strong>까지 가능하도록 플랜을 다시 설계했습니다.</div>
+
+<div class="toc">
+  <a href="#s0">① 상황 진단 &amp; 시간 자원 총정리</a>
+  <a href="#s1">② 합격을 만드는 3대 원칙</a>
+  <a href="#s2">③ 시간대별 상세 액션 플랜 (D-2 → 당일)</a>
+  <a href="#s3">④ PT 5분 리허설 체크리스트 &amp; 전달 팁</a>
+  <a href="#s4">⑤ 임원면접 10분 대응 공식</a>
+  <a href="#s5">⑥ 모의면접 200% 활용법</a>
+  <a href="#s6">⑦ 당일 체크리스트 &amp; 멘탈 관리</a>
+  <a href="#s7">⑧ 절대 하지 말아야 할 것 (금기)</a>
+</div>
+
+<!-- ============ S0 ============ -->
+<h2 id="s0">① 상황 진단 &amp; 시간 자원 총정리</h2>
+<div class="card">
+<p>스크립트·슬라이드·자소서는 <strong>이미 완성</strong>되어 있습니다. 남은 과제는 새로 만드는 게 아니라, <em class="h">가진 것을 ‘내 입으로 막힘없이, 어떤 질문에도 흔들림 없이 꺼내는 상태’</em>로 끌어올리는 것입니다. 이제 시간이 넉넉하므로, 단순 암송을 넘어 <strong>실전 시뮬레이션(모의면접)</strong>까지 충분히 돌릴 수 있습니다.</p>
+<h3>가용 시간 (모두 면접 준비 가능)</h3>
+<table>
+<tr><th>시간대</th><th>환경</th><th>핵심 용도</th></tr>
+<tr><td>오늘 6/23 밤 (~24시, ~1h)</td><td>집 / PC</td><td>플랜·질문 숙지, 가볍게 PT 1회독, 일찍 취침</td></tr>
+<tr><td>6/24 출근 지하철 (~1h)</td><td>폰·종이</td><td>PT 1회독 + 자기소개·인성 키워드</td></tr>
+<tr><td class="k"><strong>6/24 주간 09–18 (~9h)</strong></td><td>사무실 (전일 준비)</td><td><strong>최대 블록 — PT 완성 + 질문 드릴링 + 실전 모의면접</strong></td></tr>
+<tr><td>6/24 퇴근 지하철 (~1h)</td><td>폰·종이</td><td>그날 약점 복습, PT 속으로 암송</td></tr>
+<tr><td>6/24 밤 집 21–24 (3h)</td><td>집 / 단독</td><td>PT 최종 리허설 + 까다로운 질문 TOP10 정리</td></tr>
+<tr><td>6/25 출근 지하철 (~1h)</td><td>폰·종이</td><td>최종 인출 연습 (새 내용 금지)</td></tr>
+<tr><td class="k"><strong>6/25 오전 09–12 (~3h)</strong></td><td>사무실</td><td><strong>드레스 리허설 + 최종 모의 + 컨디션 정돈</strong></td></tr>
+</table>
+<div class="box-key"><strong>전략 한 줄:</strong> <strong>6/24 주간(9h)</strong>은 ‘만들고 부수는’ 집중 훈련 — 특히 <em class="h">동료·선배 앞 실전 모의면접</em>을 꼭 한 번 이상. <strong>6/24 밤(3h)</strong>은 정리·압축. <strong>6/25 오전(3h)</strong>은 컨디션을 정점으로 올리는 드레스 리허설. 지하철 4시간은 폰·종이로 복습.</div>
+</div>
+
+<!-- ============ S1 ============ -->
+<h2 id="s1">② 합격을 만드는 3대 원칙</h2>
+<div class="card num">
+  <div class="item"><strong>암기가 아니라 ‘장악’이다.</strong><br>토씨까지 외우면 한 단어에 막혀 무너집니다. <em class="h">슬라이드별 핵심 메시지 1줄 + 연결 논리</em>를 장악하면 표현이 바뀌어도 5분을 끝까지 끌고 갑니다. 외울 건 ‘문장’이 아니라 ‘흐름의 뼈대’.</div>
+  <div class="item"><strong>모든 답은 두괄식 + 30~60초.</strong><br>10분에 질문이 6~8개 나올 수 있습니다. <em class="h">결론 → 근거 → 경험(숫자) → 직무 연결</em>. 길게 말하면 질문 수가 줄어 어필 기회를 잃습니다.</div>
+  <div class="item"><strong>모든 답을 ‘직무 적합성’으로 착지시킨다.</strong><br>인성질문이라도 끝은 “그래서 영업관리 직무에서 이렇게 기여하겠다”. 면접관 4명 중 1명은 컨테이너 임원 — 추상적 미담보다 <strong>‘일 잘할 사람’</strong> 인상이 핵심.</div>
+</div>
+
+<!-- ============ S2 ============ -->
+<h2 id="s2">③ 시간대별 상세 액션 플랜</h2>
+
+<div class="tl">
+
+  <div class="step">
+    <div class="when">오늘 6/23 (화) 밤 — 지금~24시</div>
+    <div class="dur"><span class="pill p-time">약 1시간</span> 목표: 준비 끝내고 일찍 자기</div>
+    <ul>
+      <li>이 플랜 + <strong>예상질문 리스트(확충본)</strong> 1회 정독.</li>
+      <li><strong>핵심 암기카드</strong>를 폰에 옮겨두기(또는 1장 인쇄) — 지하철용.</li>
+      <li>PT 스크립트 소리 내어 <strong>1회</strong>만. 오늘은 완성도보다 ‘감’.</li>
+      <li class="k"><strong>23시 넘으면 취침.</strong> 이틀 컨디션 관리가 우선.</li>
+    </ul>
+  </div>
+
+  <div class="step">
+    <div class="when">6/24 (수) 출근 지하철 — 약 1시간</div>
+    <div class="dur"><span class="pill p-phone">폰·종이</span> 목표: 큰 그림 새기기</div>
+    <ul>
+      <li>PT 1회독 → <strong>슬라이드별 ‘한 줄 메시지’</strong>만 떠올려보기.</li>
+      <li><strong>30초 자기소개</strong>와 인성 첫 문장 키워드 훑기.</li>
+    </ul>
+  </div>
+
+  <div class="step core">
+    <div class="when">★ 6/24 (수) 주간 09:00 ~ 18:00 (최대 집중 블록 · 약 9h)</div>
+    <div class="dur"><span class="pill p-core">핵심 9시간</span> 목표: PT 완성 + 전 질문 드릴링 + 실전 모의면접 1회+</div>
+    <p class="small" style="margin:6px 0">사무실에서 진행. 가능하면 회의실 한 칸을 짧게 확보해 ‘서서·소리 내어’ 연습. 타이머 필수.</p>
+    <div class="slot"><b class="t">09:00–09:30 · 워밍업</b> — 오늘 목표 확인, PT 슬라이드 7장 메시지 빠르게 점검, 약한 구간 미리 표시.</div>
+    <div class="slot"><b class="t">09:30–11:00 · PT 완성 (1.5h)</b><ul>
+      <li>슬라이드별 ‘한 줄 메시지 + 연결 논리’ 먼저 장악(스크립트 안 보고 말해보기).</li>
+      <li><strong>실제 슬라이드 띄우고 풀 리허설 ×3~4회</strong>, 매회 녹음/녹화. 목표 시간 <strong>4’30~4’50</strong>.</li>
+      <li>회차마다 ① 시간 초과? ② 막힌 구간 ③ 너무 빠른 구간 체크 후 그 부분만 재연습.</li>
+    </ul></div>
+    <div class="slot"><b class="t">11:00–12:00 · PT 검증·압박 질문 + 경쟁사 동향 (1h)</b><ul>
+      <li>예상질문 A파트(실현가능성·기존시스템 차이·왜 예측 아닌 의사결정)를 <strong>소리 내어</strong> 답하기.</li>
+      <li><strong>경쟁사 데이터·디지털 대응(Maersk·CMA·Hapag·Gemini)</strong> 답변 1회 완성해 말로.</li>
+    </ul></div>
+    <div class="slot"><b class="t">12:00–13:00 · 점심</b> — 가볍게. 머리 식히고 목 쉬게(과식·과음 X).</div>
+    <div class="slot"><b class="t">13:00–14:30 · 직무·산업·시황 드릴링 (1.5h)</b><ul>
+      <li>예상질문 B파트: 영업 vs 영업관리, 서아주 권역, 용어(IFF·BSA·소석율·FAK 등), 시황(호르무즈·관세·공급과잉), 자소서 AI 아이디어 심화.</li>
+      <li>가이드 보지 말고 먼저 말한 뒤 부족분만 확인 → 다시 말하기.</li>
+    </ul></div>
+    <div class="slot"><b class="t">14:30–16:00 · 경험·인성 질문 말하기 (1.5h)</b><ul>
+      <li>C(경험 기반: 스타트업·교육·수상·전공) + D/E(인성: 1차 재출제 + 일반) 전 문항 소리 내어.</li>
+      <li>까다로운 3개(약점·가치충돌·“왜 너를?”)는 <strong>첫 문장</strong> 확정.</li>
+    </ul></div>
+    <div class="slot"><b class="t">16:00–17:00 · ★실전 모의면접 (1h)</b><ul>
+      <li>친한 책임/선배께 <em>“PT 5분 + 임원 질문 10분만 봐주실 수 있을까요?”</em> 요청 → <strong>실제 청중 앞 1회 풀 리허설</strong>. (자세한 활용법은 ⑥ 참고)</li>
+      <li>특히 <strong>컨테이너 임원이 던질 법한 직무·시황 질문</strong>을 부탁드려 받아보기.</li>
+    </ul></div>
+    <div class="slot"><b class="t">17:00–18:00 · 피드백 반영 + 정리 (1h)</b> — 모의에서 나온 약점·새 질문을 ‘까다로운 질문 TOP10’에 추가, 답변 보강.</div>
+    <div class="box-warn"><strong>주의:</strong> 배려받은 시간이지만 <strong>근무 태도도 평가의 연장선</strong>. 회의실 사용·동료 시간 요청은 정중하게, 업무 흐름을 방해하지 않는 선에서. 9시간을 ‘자료 더 읽기’가 아니라 <strong>말하기·모의</strong>에 70%+ 쓰기.</div>
+  </div>
+
+  <div class="step">
+    <div class="when">6/24 (수) 퇴근 지하철 — 약 1시간</div>
+    <div class="dur"><span class="pill p-phone">폰·종이</span> 목표: 약점 굳히기</div>
+    <ul>
+      <li>그날 모의·드릴링에서 약했던 부분만 폰으로 복습.</li>
+      <li>PT 속으로 1회 암송, 버벅인 구간 메모.</li>
+    </ul>
+  </div>
+
+  <div class="step core">
+    <div class="when">★ 6/24 (수) 밤 집 — 21:00 ~ 24:00 (정리·압축 3h)</div>
+    <div class="dur"><span class="pill p-core">핵심 3시간</span> 목표: PT 최종 굳히기 + 까다로운 질문 완성</div>
+    <div class="slot"><b class="t">21:00–22:00 · PT 최종 리허설 ×3</b> — 서서, 타이머, 녹화. 군더더기·시간 초과 제거. 도입 10초·마무리 1문장은 토씨까지.</div>
+    <div class="slot"><b class="t">22:00–23:00 · 까다로운 질문 TOP10</b> — 압박·약점·경쟁사·검증·“왜 정규직 전환?” 질문을 첫 문장부터 말로. 모의에서 받은 질문 포함.</div>
+    <div class="slot"><b class="t">23:00–23:30 · 자기소개·클로징·역질문</b> — 30초 자기소개, 마지막 한마디, 역질문 2개 암송.</div>
+    <div class="slot"><b class="t">23:30–24:00 · 준비물·복장·취침</b> — 정장·구두·자료 챙기고 <strong>자정 취침</strong>.</div>
+    <div class="box-warn">밤 3시간을 ‘새 자료 읽기’에 쓰지 말 것. 부족한 건 지식이 아니라 <strong>입에 붙이기</strong>. 말하기 비중 최대.</div>
+  </div>
+
+  <div class="step">
+    <div class="when">6/25 (목) 출근 지하철 — 약 1시간</div>
+    <div class="dur"><span class="pill p-phone">폰·종이</span> 목표: 최종 인출 연습</div>
+    <ul>
+      <li>PT 속으로 1~2회(거의 자동으로 나와야 함).</li>
+      <li>암기카드의 <strong>자기소개·두괄식 첫문장·용어·시황 30초</strong>만 빠르게.</li>
+      <li><strong>새 내용 추가 금지</strong> — 불안만 키움.</li>
+    </ul>
+  </div>
+
+  <div class="step core">
+    <div class="when">★ 6/25 (목) 오전 09:00 ~ 12:00 → 면접 (드레스 리허설 3h)</div>
+    <div class="dur"><span class="pill p-core">최종 3시간</span> 목표: 컨디션을 정점으로</div>
+    <div class="slot"><b class="t">09:00–10:00 · 드레스 리허설</b> — 실제처럼 PT 풀 리허설 ×2 + 인성 핵심 답변 1회전(소리).</div>
+    <div class="slot"><b class="t">10:00–11:00 · 마지막 보강</b> — 약점 질문 재점검, 시황·경쟁사 최신 환기, <strong>가능하면 동료 앞 PT 최종 1회</strong>.</div>
+    <div class="slot"><b class="t">11:00–11:45 · 최종 점검</b> — 암기카드 전체 1회독, 자기소개·클로징·역질문 확정. <strong>새 내용 금지, 확인만.</strong></div>
+    <div class="slot"><b class="t">11:45–12:15 · 컨디션 정돈</b> — 물 한 잔, 목 풀기(작게 발성), 화장실에서 PT 1회 소리, 자세 곧게. 면접장 직전 <em class="h">“빠르고 정확한 의사결정”</em>만 되뇌고 입장.</div>
+  </div>
+
+</div>
+
+<!-- ============ S3 ============ -->
+<h2 id="s3">④ PT 5분 리허설 체크리스트 &amp; 전달 팁</h2>
+<div class="card">
+<h3>슬라이드별 ‘한 줄로 기억할 메시지’</h3>
+<table>
+<tr><th>슬라이드</th><th>한 줄 핵심</th></tr>
+<tr><td>1. 표지</td><td>인사 + 주제: “공급망 전환의 불확실성에 대한 <strong>데이터 기반 전사적 대응 체계</strong>”</td></tr>
+<tr><td>2. Intro</td><td>한 달 반 전 배치, <strong>배우고 적응해 팀의 일원이 되자는 다짐</strong> — FIL·CIF 같은 기본기부터 익힘</td></tr>
+<tr><td>3. 국제정세</td><td>공급망 대전환(미·중 패권/다변화) = <strong>기회</strong>이자 <strong>위기</strong> → ‘위기–대응의 반복’</td></tr>
+<tr><td>4. 핵심 메시지</td><td><strong>예측도 필요하지만, 정확하고 빠른 의사결정이 더 중요</strong>. 진짜 위기는 변동성이 아니라 <strong>인지·컨센서스·실행 지연</strong>. 통제 2가지 = ①인지→조치 리드타임 ②대응안 선택</td></tr>
+<tr><td>5. 데모① 컨트롤타워</td><td><strong>중동 상황이 주로 ‘문서’로 오가 정보가 파편화</strong>(팀원께 들음) → 타임라인+대시보드로 종합 → 인식·컨센서스 가속</td></tr>
+<tr><td>6. 데모② 시나리오 엔진</td><td>우회·대기 등 대응안을 <strong>같은 기준으로 시뮬레이션·비교</strong></td></tr>
+<tr><td>7. Outro</td><td>협업은 인턴 전체의 화두 — <strong>채울 부분이 많기에 오히려 성장이 더 기대된다</strong> → 배움의 자세·기여하려는 마음으로 <strong>‘든든한 동료’</strong></td></tr>
+</table>
+</div>
+<div class="box-tip">
+<strong>전달(딜리버리) 팁</strong>
+<ul>
+<li><strong>속도:</strong> 긴장하면 빨라짐 → 평소의 0.9배, 문장 끝마다 0.5초 쉬기.</li>
+<li><strong>강약:</strong> 슬라이드4 “예측도 필요하지만, 더 중요한 건 빠르고 정확한 의사결정”·“통제 가능한 건 단 두 가지”는 또박또박 천천히 — 발표의 심장.</li>
+<li><strong>시선:</strong> 4명 고루, 특히 질문할 가능성 큰 <strong>컨테이너 임원</strong>과 자연스러운 아이컨택.</li>
+<li><strong>시간:</strong> 5분 이내(4’30~4’50 안전). 넘기면 감점 + 면접 시간 압박.</li>
+<li><strong>도입 첫 10초·마무리 한 문장</strong>은 토씨까지 외워 시작·끝을 안정화.</li>
+</ul>
+</div>
+<div class="box-warn"><strong>데모 슬라이드(5·6):</strong> AI 데모는 ‘아이디어 시각화’임을 분명히. “이미 완성된 시스템”처럼 과장하면 실현가능성·비용 추궁을 자초. <em>“제가 생각한 바를 데모로 구현해 본 것”</em> 톤 유지.</div>
+
+<!-- ============ S4 ============ -->
+<h2 id="s4">⑤ 임원면접 10분 대응 공식</h2>
+<div class="card">
+<h3>답변 골격: 4단 구조 (30~60초)</h3>
+<div class="num">
+  <div class="item"><strong>결론(두괄식):</strong> “네, 저는 ~라고 생각합니다.”</div>
+  <div class="item"><strong>근거/이유:</strong> 왜 그런지 1~2가지.</div>
+  <div class="item"><strong>경험·사례(STAR):</strong> 상황–행동–결과. 숫자 활용(리텐션 2배, 인터뷰 30명 등).</div>
+  <div class="item"><strong>직무 연결 마무리:</strong> “이 점이 영업관리 직무에서 ~로 기여될 것입니다.”</div>
+</div>
+</div>
+<div class="box-key">
+<strong>막히거나 모르는 질문</strong>
+<ul>
+<li><strong>모르는 시황·수치:</strong> 솔직 + 사고 과정. “정확한 수치는 확인이 필요하지만, 구조적으로는 ~로 이해합니다.” 아는 척 ❌.</li>
+<li><strong>생각할 시간:</strong> “잠시 정리해서 답변드리겠습니다.” 3초 침묵은 괜찮다.</li>
+<li><strong>압박/꼬리질문:</strong> 말 바꾸지 말 것(일관성=신뢰). 부족함은 인정하되 ‘배우려는 태도 + 보완책’으로 마무리.</li>
+</ul>
+</div>
+<div class="card">
+<h3>‘인성면접’이라도 직무 질문 대비 필수</h3>
+<p>10분 중 컨테이너 임원이 직무·산업 질문을 던질 확률이 높습니다. 인성 60% / 직무 40% 정도로 대비하되, <strong>용어·시황·경쟁사·자소서 AI 아이디어</strong>는 꼬리질문이 깊으니 질문지 B파트를 반드시 입으로 연습하세요.</p>
+</div>
+
+<!-- ============ S5 ============ -->
+<h2 id="s5">⑥ 모의면접 200% 활용법 (6/24 주간의 하이라이트)</h2>
+<div class="card">
+<p>집에서 혼자 10번 외우는 것보다, <strong>실제 사람 앞에서 1번</strong> 하는 게 훨씬 효과적입니다. 시간이 넉넉해진 만큼 이걸 꼭 살리세요.</p>
+<ul class="chk">
+<li>친한 책임/선배 1~2분께 미리 정중히 요청 (점심 후 16시쯤 1시간)</li>
+<li>실제처럼 <strong>PT 5분(타이머) → 임원 역할 질문 10분</strong> 진행</li>
+<li>질문 카드(예상질문 리스트)를 건네 드리고, 특히 <strong>직무·시황·압박 질문</strong> 부탁</li>
+<li>끝나고 받을 피드백 3가지: ① 5분 안에 메시지가 명확히 전달됐는지 ② 말 빠르기·시선·자세 ③ 답변이 길거나 두루뭉술하지 않았는지</li>
+<li>받은 새 질문·약점을 ‘TOP10’에 추가 → 밤에 보강</li>
+</ul>
+<div class="box-tip">부탁이 부담되면, <strong>녹화 후 셀프 피드백</strong>으로 대체 가능. 단 한 번이라도 ‘청중 앞’ 경험을 만들면 본 면접 긴장이 크게 줄어듭니다.</div>
+</div>
+
+<!-- ============ S6 ============ -->
+<h2 id="s6">⑦ 당일 체크리스트 &amp; 멘탈 관리</h2>
+<div class="card">
+<h3>준비물</h3>
+<ul class="chk">
+<li>복장: 깔끔한 비즈니스 정장(다림질·구두), 전날 밤 미리 꺼내두기</li>
+<li>발표 자료 최종본 + 운영 방식(슬라이드/포인터/노트북) 사전 확인</li>
+<li>면접 장소·시간(12:45)·집합 위치 재확인, 여유 도착</li>
+<li>물·목캔디, 손수건, (필요 시) 종이 암기카드 1장</li>
+<li>휴대폰 무음, 면접 직전 화장실에서 마지막 발성 점검</li>
+</ul>
+<h3>멘탈</h3>
+<ul>
+<li><strong>지난 6주간 이 팀에서 배우며 적응해 왔다.</strong> 화려함을 증명하려 하기보다, <em class="h">성실히 배워온 과정과 더 배우려는 태도</em>를 담담히 보여주면 된다. (겸손이 미덕)</li>
+<li>긴장은 당연. <strong>완벽함이 아니라 ‘함께 일하고 싶은 사람’</strong>을 보여주면 충분.</li>
+<li>호흡: 들이쉬기 4초 – 멈춤 4초 – 내쉬기 6초 ×3.</li>
+</ul>
+</div>
+
+<!-- ============ S7 ============ -->
+<h2 id="s7">⑧ 절대 하지 말아야 할 것 (금기)</h2>
+<div class="card">
+<ul>
+<li><strong>토씨 암기 의존</strong> → 흐름·키워드 중심.</li>
+<li><strong>PT 5분 초과</strong> → 감점 + 면접 시간 잠식.</li>
+<li><strong>AI 데모 과장</strong> → 실현가능성·비용·데이터 추궁 자초.</li>
+<li><strong>모르는 걸 아는 척</strong> → 꼬리질문에서 무너짐.</li>
+<li><strong>답변을 길게 늘여 질문 기회 잠식</strong> → 30~60초 원칙.</li>
+<li><strong>회사·팀·전임자 험담, 근거 없는 단정</strong> → 금물.</li>
+<li><strong>밤샘 벼락치기</strong> → 컨디션 붕괴가 최대 리스크. 자정 취침 사수.</li>
+<li><strong>자소서와 다른 말</strong> → 면접관은 지원서를 보고 있다. 일관성 유지.</li>
+<li><strong>주간 준비 중 흐트러진 근무 태도</strong> → 준비도 일의 일부. 정중·성실하게.</li>
+</ul>
+</div>
+
+<p class="small" style="text-align:center;margin-top:30px">📄 함께 보기: <strong>면접_예상질문_리스트.html</strong> (자기소개+파트별 질문) · <strong>핵심_암기카드.html</strong> (지하철·직전용 1장)</p>
+<p class="small" style="text-align:center">시간은 충분합니다. 남은 건 ‘입에 붙이기’와 ‘컨디션’ — 충실히 배우며 기여할 준비를 해온 사람. 화이팅!</p>
+
+</div>
+</body>
+</html>
